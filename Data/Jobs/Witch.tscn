@@ -17,3 +17,13 @@ amount = 3
 script = ExtResource("2_iy4wm")
 type = 21
 amount = 2
+
+[node name="SMF_EVA" type="Node" parent="."]
+script = ExtResource("2_iy4wm")
+type = 13
+amount = 15
+
+[node name="SMF_RES" type="Node" parent="."]
+script = ExtResource("2_iy4wm")
+type = 15
+amount = 40

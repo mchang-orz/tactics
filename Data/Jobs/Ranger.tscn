@@ -17,3 +17,13 @@ amount = 5
 script = ExtResource("2_nh4j7")
 type = 21
 amount = 3
+
+[node name="SMF_EVA" type="Node" parent="."]
+script = ExtResource("2_nh4j7")
+type = 13
+amount = 15
+
+[node name="SMF_RES" type="Node" parent="."]
+script = ExtResource("2_nh4j7")
+type = 15
+amount = 40

@@ -13,6 +13,16 @@ const MenuCount:int = 4
 var menuEntries:Array[AbilityMenuEntry] = []
 var selection:int
 
+#signals
+signal GetAttackNotification(info:Info)
+signal GetDefenceNotification(info:Info)
+signal GetPowerNotification(info:Info)
+signal TweakDamageNotification(info:Info)
+
+signal CanPerformCheck(exc:BaseException)
+signal FailedNotification()
+signal DidPerformNotification()
+
 func _ready() -> void:
 	%PoolController.AddEntry(EntryPoolKey, entryPrefab, MenuCount, 214783647)
 	panel.SetPosition(HideKey, false)

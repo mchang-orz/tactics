@@ -6,6 +6,7 @@ class_name BattleController
 @export var cameraController: CameraController
 @export var conversationController: ConversationController
 @export var abilityMenuPanelController:AbilityMenuPanelController
+@export var hitSuccessIndicator:HitSuccessIndicator
 @export var turnOrderController:TurnOrderController
 @export var statPanelController:StatPanelController
 @export var stateMachine: StateMachine
@@ -20,3 +21,11 @@ var currentTile:Tile:
 
 func _ready() -> void:
 	stateMachine.ChangeState(startState)
+
+func GetParentUnit(node:Node):
+	var parent = node.get_parent()
+	if parent == null:
+		return null
+	if parent is Unit:
+		return parent
+	return GetParentUnit(parent)
