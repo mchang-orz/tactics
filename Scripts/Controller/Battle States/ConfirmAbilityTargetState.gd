@@ -15,13 +15,16 @@ func Enter():
 	board.SelectTiles(tiles)
 	FindTargets()
 	RefreshPrimaryStatPanel(turn.actor.tile.pos)
-	SetTarget(0)
+	if turn.targets.size() > 0:
+		await hitSuccessIndicator.Show()
+		SetTarget(0)
 
 func Exit():
 	super()
 	board.DeselectTiles(tiles)
 	await statPanelController.HidePrimary()
 	await statPanelController.HideSecondary()
+	await hitSuccessIndicator.Hide()
 
 func OnMove(e:Vector2i):
 	if(e.x > 0 || e.y < 0):
@@ -38,19 +41,31 @@ func OnFire(e:int):
 
 func FindTargets():
 	turn.targets = []
-	var children:Array[Node] = turn.ability.get_children()
-	var targeters:Array[AbilityEffectTarget]
-	targeters.assign(children.filter(func(node): return node is AbilityEffectTarget))
 	
 	for tile in tiles:
-		if(IsTarget(tile, targeters)):
+		if(IsTarget(tile)):
 			turn.targets.append(tile)
+		
+	#var children:Array[Node] = turn.ability.get_children()
+	#var targeters:Array[AbilityEffectTarget]
+	#targeters.assign(children.filter(func(node): return node is AbilityEffectTarget))
+	#
+	#for tile in tiles:
+		#if(IsTarget(tile, targeters)):
+			#turn.targets.append(tile)
 
-func IsTarget(tile:Tile, list:Array[AbilityEffectTarget]):
-	for item in list:
-		if(item.IsTarget(tile)):
+func IsTarget(tile:Tile):
+	var children:Array[Node] = turn.ability.find_children("*", "BaseAbilityEffect", false)
+	for child in children:
+		var targeter:AbilityEffectTarget = child.get_node("Ability Effect Target")
+		if targeter.IsTarget(tile):
 			return true
 	return false
+	
+	#for item in list:
+		#if(item.IsTarget(tile)):
+			#return true
+	#return false
 
 func SetTarget(target:int):
 	index = target
@@ -60,7 +75,35 @@ func SetTarget(target:int):
 		index = 0
 	if turn.targets.size() > 0:
 		RefreshSecondaryStatPanel(turn.targets[index].pos)
+		UpdateHitSuccessIndicator()
+
+func UpdateHitSuccessIndicator():
+	var chance:int = 0
+	var amount:int = 0
+	var target:Tile = turn.targets[index]
+	
+	var children:Array[Node] = turn.ability.find_children("*", "BaseAbilityEffect", false)
+	for child in children:
+		var targeter:AbilityEffectTarget = child.get_node("Ability Effect Target")
+		if targeter.IsTarget(target):
+			var hitRate:HitRate = child.get_node("Hit Rate")
+			chance = hitRate.Calculate(target)
+			amount = child.Predict(target)
+			break
+	hitSuccessIndicator.SetStats(chance, amount)
 		
+func CalculateHitRate():
+	var target:Tile = turn.targets[index]
+	var children:Array[Node] = turn.ability.find_children("*", "HitRate", false)
+	if children:
+		var hr:HitRate = children[0]
+		return hr.Calculate(target)
+	print("No Hit Rate Found")
+	return 0
+
+func EstimateDamage() -> int:
+		return 50
+
 func Zoom(scroll: int):
 	_owner.cameraController.Zoom(scroll)
 

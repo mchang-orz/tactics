@@ -30,13 +30,21 @@ func ParseStartingStats(data):
 
 		for i in job.statOrder.size():
 			job.baseStats[i] = int(elements[i+1])
+			
+		var evade:StatModifierFeature = GetFeature(job, StatTypes.Stat.EVA)
+		evade.amount = int(elements[11])
+		evade.name = "SMF_EVA"
+		
+		var res:StatModifierFeature = GetFeature(job, StatTypes.Stat.RES)
+		res.amount = int(elements[12])
+		res.name = "SMF_RES"
 		
 		var move:StatModifierFeature = GetFeature(job, StatTypes.Stat.MOV)
-		move.amount = int(elements[11])
+		move.amount = int(elements[13])
 		move.name = "SMF_MOV"
 		
 		var jump:StatModifierFeature = GetFeature(job, StatTypes.Stat.JMP)
-		jump.amount = int(elements[12])
+		jump.amount = int(elements[14])
 		jump.name = "SMF_JMP"
 		
 		scene.pack(job)

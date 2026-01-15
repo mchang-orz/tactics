@@ -1,13 +1,20 @@
-[gd_scene load_steps=11 format=3 uid="uid://dqowhu3gmw8xk"]
+[gd_scene load_steps=18 format=3 uid="uid://dqowhu3gmw8xk"]
 
 [ext_resource type="Script" uid="uid://c4572wu62q2ol" path="res://Scripts/View Model Component/Unit.gd" id="1_1l6r6"]
 [ext_resource type="Material" uid="uid://dv31x10p2cof8" path="res://Materials/Ally.tres" id="1_5a75v"]
 [ext_resource type="Material" uid="uid://3ly3xdedtpyy" path="res://Materials/Eyes.tres" id="2_1l6r6"]
+[ext_resource type="Script" uid="uid://xuvjdswy574q" path="res://Scripts/View Model Component/Ability.gd" id="4_h6cnh"]
 [ext_resource type="Script" uid="uid://iuhhl3e51lq1" path="res://Scripts/View Model Component/Ability/Range/ConstantAbilityRange.gd" id="4_li0g8"]
 [ext_resource type="Script" uid="uid://bjrgli78ngjm0" path="res://Scripts/View Model Component/Ability/Effect Target/DefaultAbilityTarget.gd" id="5_jsn2p"]
 [ext_resource type="Script" uid="uid://dmi73aga87672" path="res://Scripts/View Model Component/Ability/Area of Effect/UnitAbilityArea.gd" id="6_t03ks"]
+[ext_resource type="Script" uid="uid://c275bknkhmh1e" path="res://Scripts/View Model Component/Ability/Power/PhysicalAbilityPower.gd" id="7_b805i"]
 [ext_resource type="Script" uid="uid://f8i2enichfvw" path="res://Scripts/View Model Component/Status/Status.gd" id="7_ehn85"]
+[ext_resource type="Script" uid="uid://cya86pdiwnots" path="res://Scripts/View Model Component/Ability/Hit Rate/ATypeHitRate.gd" id="7_frrxj"]
+[ext_resource type="Script" uid="uid://bqd5qar4u0krg" path="res://Scripts/View Model Component/Ability/Effects/DamageAbilityEffect.gd" id="8_di8me"]
 [ext_resource type="Script" uid="uid://ceevq1f5xk3ft" path="res://Scripts/View Model Component/Actor/Equipment.gd" id="8_frrxj"]
+[ext_resource type="Script" uid="uid://7nwn3jfp2il1" path="res://Scripts/View Model Component/Ability/Effects/InflictAbilityEffect.gd" id="11_a170a"]
+[ext_resource type="Script" uid="uid://dailoj74vlcop" path="res://Scripts/View Model Component/Status/Effects/BlindStatusEffect.gd" id="12_v3bba"]
+[ext_resource type="Script" uid="uid://dmtgibad415iq" path="res://Scripts/View Model Component/Ability/Hit Rate/STypeHitRate.gd" id="13_wd7wa"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_s6xb0"]
 
@@ -41,17 +48,40 @@ skeleton = NodePath("")
 [node name="Abilities" type="Node" parent="."]
 
 [node name="Attack" type="Node" parent="Abilities"]
+script = ExtResource("4_h6cnh")
 
 [node name="Ability Range" type="Node" parent="Abilities/Attack"]
 script = ExtResource("4_li0g8")
 horizontal = 2
 minH = 1
 
-[node name="Ability Effect Target" type="Node" parent="Abilities/Attack"]
-script = ExtResource("5_jsn2p")
-
 [node name="Ability Area" type="Node" parent="Abilities/Attack"]
 script = ExtResource("6_t03ks")
+
+[node name="Physical Ability Power" type="Node" parent="Abilities/Attack"]
+script = ExtResource("7_b805i")
+level = 45
+
+[node name="Damage" type="Node" parent="Abilities/Attack"]
+script = ExtResource("8_di8me")
+
+[node name="Ability Effect Target" type="Node" parent="Abilities/Attack/Damage"]
+script = ExtResource("5_jsn2p")
+
+[node name="Hit Rate" type="Node" parent="Abilities/Attack/Damage"]
+script = ExtResource("7_frrxj")
+
+[node name="Blind" type="Node" parent="Abilities/Attack"]
+script = ExtResource("11_a170a")
+status_effect = ExtResource("12_v3bba")
+effect_name = "Blind"
+duration = 15
+
+[node name="Ability Effect Target" type="Node" parent="Abilities/Attack/Blind"]
+script = ExtResource("5_jsn2p")
+
+[node name="Hit Rate" type="Node" parent="Abilities/Attack/Blind"]
+script = ExtResource("13_wd7wa")
 
 [node name="Status" type="Node" parent="."]
 script = ExtResource("7_ehn85")

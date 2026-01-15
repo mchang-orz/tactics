@@ -11,6 +11,10 @@ var abilityMenuPanelController:AbilityMenuPanelController:
 	get:
 		return _owner.abilityMenuPanelController
 
+var hitSuccessIndicator:HitSuccessIndicator:
+	get:
+		return _owner.hitSuccessIndicator
+
 var turnController:TurnOrderController:
 	get:
 		return _owner.turnOrderController

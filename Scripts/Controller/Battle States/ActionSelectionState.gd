@@ -4,8 +4,8 @@ extends BaseAbilityMenuState
 @export var categorySelectionState: State
 
 static var category:int
-var skillGemOptions:Array[String] = ["Heavy Strike", "Infernal Blow"]
-var flaskOptions:Array[String] = ["Life Flask", "Mana Flask"]
+var skillGemOptions:Array[String] = ["Heavy Strike", "Infernal Blow"] #job based, setup csv
+var flaskOptions:Array[String] = ["Life Flask", "Mana Flask", "Quicksilver Flask"] #item based? or static
 
 func Enter():
 	super()
