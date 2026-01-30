@@ -16,19 +16,20 @@ func LoadMenu():
 	if(menuOptions.size() == 0):
 		menuTitle = "Action"
 		menuOptions.append("Attack")
-		menuOptions.append("Skill Gem")
-		menuOptions.append("Flasks")
-		
+		#menuOptions.append("Skill Gem")
+		#menuOptions.append("Flasks")
+		var catalog:AbilityCatalog = turn.actor.get_node("Ability Catalog")
+		for i:int in range(0, catalog.CategoryCount() + 1):
+			menuOptions.append(catalog.GetCategory(i).name)
+			
 	abilityMenuPanelController.Show(menuTitle,menuOptions)
 
 func Confirm():
 	match(abilityMenuPanelController.selection):
 		0:
 			Attack()
-		1:
-			SetCategory(0)
-		2:
-			SetCategory(1)
+		_:
+			SetCategory(abilityMenuPanelController.selection - 1)
 
 func Cancel():
 	_owner.stateMachine.ChangeState(commandSelectionState)

@@ -36,12 +36,20 @@ func SpawnTestUnits():
 		s.SetStat(StatTypes.Stat.LVL, 1)
 		s.name = "Stats"
 		
+		#job type
 		var fullPath:String = path + jobList[i] + ".tscn"
 		var scene:PackedScene = load(fullPath)
 		var job:Job = scene.instantiate()
 		unit.add_child(job)
 		job.Employ()
 		job.LoadDefaultStats()
+		
+		var health:Health = Health.new()
+		var mana:Mana = Mana.new()
+		unit.add_child(health)
+		health.name = "Health"
+		unit.add_child(mana)
+		mana.name = "Mana"
 		
 		var p:Vector2i = Vector2i(_owner.board.tiles.keys()[i].x,_owner.board.tiles.keys()[i].y)
 		

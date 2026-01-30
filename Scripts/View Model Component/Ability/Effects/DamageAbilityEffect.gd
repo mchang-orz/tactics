@@ -33,7 +33,7 @@ func OnApply(target:Tile):
 	var defender:Unit = target.content
 	
 	var value:int = Predict(target)
-	value = floori(value * randf_range(.9, 1.1))
+	value = floori(value * randf_range(0.9, 1.1))
 	
 	#apply dmg
 	var s:Stats = defender.get_node("Stats")
