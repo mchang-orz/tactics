@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dqowhu3gmw8xk"]
+[gd_scene load_steps=22 format=3 uid="uid://dqowhu3gmw8xk"]
 
 [ext_resource type="Script" uid="uid://c4572wu62q2ol" path="res://Scripts/View Model Component/Unit.gd" id="1_1l6r6"]
 [ext_resource type="Material" uid="uid://dv31x10p2cof8" path="res://Materials/Ally.tres" id="1_5a75v"]
@@ -15,6 +15,10 @@
 [ext_resource type="Script" uid="uid://7nwn3jfp2il1" path="res://Scripts/View Model Component/Ability/Effects/InflictAbilityEffect.gd" id="11_a170a"]
 [ext_resource type="Script" uid="uid://dailoj74vlcop" path="res://Scripts/View Model Component/Status/Effects/BlindStatusEffect.gd" id="12_v3bba"]
 [ext_resource type="Script" uid="uid://dmtgibad415iq" path="res://Scripts/View Model Component/Ability/Hit Rate/STypeHitRate.gd" id="13_wd7wa"]
+[ext_resource type="Script" uid="uid://cviksnux0v04f" path="res://Scripts/View Model Component/Status/Effects/StunStatusEffect.gd" id="14_a170a"]
+[ext_resource type="Script" uid="uid://byw2rwt78g2d5" path="res://Scripts/View Model Component/Ability/AbilityCatalog.gd" id="14_v3bba"]
+[ext_resource type="Script" uid="uid://bqb0hmpcb3lq6" path="res://Scripts/View Model Component/Ability/Range/ConeAbilityRange.gd" id="16_i7ved"]
+[ext_resource type="Script" uid="uid://ueijeaiiflu2" path="res://Scripts/View Model Component/Ability/Area of Effect/FullAbilityArea.gd" id="17_ur611"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_s6xb0"]
 
@@ -82,6 +86,84 @@ script = ExtResource("5_jsn2p")
 
 [node name="Hit Rate" type="Node" parent="Abilities/Attack/Blind"]
 script = ExtResource("13_wd7wa")
+
+[node name="Ability Catalog" type="Node" parent="Abilities"]
+script = ExtResource("14_v3bba")
+
+[node name="Skill Gems" type="Node" parent="Abilities/Ability Catalog"]
+
+[node name="Heavy Strike" type="Node" parent="Abilities/Ability Catalog/Skill Gems"]
+script = ExtResource("4_h6cnh")
+
+[node name="Ability Range" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike"]
+script = ExtResource("4_li0g8")
+horizontal = 2
+minH = 1
+
+[node name="Ability Area" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike"]
+script = ExtResource("6_t03ks")
+
+[node name="Physical Ability Power" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike"]
+script = ExtResource("7_b805i")
+level = 1
+
+[node name="Damage" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike"]
+script = ExtResource("8_di8me")
+
+[node name="Ability Effect Target" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike/Damage"]
+script = ExtResource("5_jsn2p")
+
+[node name="Hit Rate" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike/Damage"]
+script = ExtResource("7_frrxj")
+
+[node name="Stun" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike"]
+script = ExtResource("11_a170a")
+status_effect = ExtResource("14_a170a")
+effect_name = "Stun"
+duration = 1
+
+[node name="Ability Effect Target" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike/Stun"]
+script = ExtResource("5_jsn2p")
+
+[node name="Hit Rate" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Heavy Strike/Stun"]
+script = ExtResource("13_wd7wa")
+
+[node name="Ground Slam" type="Node" parent="Abilities/Ability Catalog/Skill Gems"]
+script = ExtResource("4_h6cnh")
+
+[node name="Ability Range" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam"]
+script = ExtResource("16_i7ved")
+horizontal = 4
+minH = 1
+
+[node name="Ability Area" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam"]
+script = ExtResource("17_ur611")
+
+[node name="Physical Ability Power" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam"]
+script = ExtResource("7_b805i")
+
+[node name="Damage" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam"]
+script = ExtResource("8_di8me")
+
+[node name="Ability Effect Target" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam/Damage"]
+script = ExtResource("5_jsn2p")
+
+[node name="Hit Rate" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam/Damage"]
+script = ExtResource("7_frrxj")
+
+[node name="Stun" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam"]
+script = ExtResource("11_a170a")
+status_effect = ExtResource("14_a170a")
+effect_name = "Stun"
+duration = 1
+
+[node name="Ability Effect Target" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam/Stun"]
+script = ExtResource("5_jsn2p")
+
+[node name="Hit Rate" type="Node" parent="Abilities/Ability Catalog/Skill Gems/Ground Slam/Stun"]
+script = ExtResource("13_wd7wa")
+
+[node name="Flasks" type="Node" parent="Abilities/Ability Catalog"]
 
 [node name="Status" type="Node" parent="."]
 script = ExtResource("7_ehn85")

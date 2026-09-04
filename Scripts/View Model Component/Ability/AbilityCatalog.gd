@@ -10,10 +10,10 @@ func GetCategory(index:int):
 	return get_child(index).name
 	
 func AbilityCount(category:Node):
-	return category != null if category.get_child_count() else 0
+	return category.get_child_count() if category else 0
 
 func GetAbility(categoryIndex:int, abilityIndex:int):
-	var category:Node = GetCategory(categoryIndex)
+	var category:Node = get_child(categoryIndex) #TODO
 	if (category == null || abilityIndex < 0 || abilityIndex >= category.get_child_count()):
 		return null
-	return category.get_child(abilityIndex).get_node("Ability")
+	return category.get_child(abilityIndex) #TODO fix reference

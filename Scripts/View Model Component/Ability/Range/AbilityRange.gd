@@ -13,7 +13,13 @@ func _get_directionOriented():
 
 var unit:Unit:
 	get:
-		return get_node("../../../")
-
+		#return get_node("../../../") #TODO node hierachy issue
+		var current:Node = self.get_parent()
+		while current != null:
+			if current.get_script() == Unit:
+				return current
+			current = current.get_parent()
+		return null
+	
 func GetTilesInRange(board:BoardCreator):
 	pass

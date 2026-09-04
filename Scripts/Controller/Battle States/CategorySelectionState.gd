@@ -18,9 +18,10 @@ func LoadMenu():
 		menuOptions.append("Attack")
 		#menuOptions.append("Skill Gem")
 		#menuOptions.append("Flasks")
-		var catalog:AbilityCatalog = turn.actor.get_node("Ability Catalog")
-		for i:int in range(0, catalog.CategoryCount() + 1):
-			menuOptions.append(catalog.GetCategory(i).name)
+		var catalog:AbilityCatalog = turn.actor.get_node("Abilities/Ability Catalog") #TODO
+		print(catalog)
+		for i:int in range(0, catalog.CategoryCount() + 1): #TODO fix
+			menuOptions.append(catalog.GetCategory(i))
 			
 	abilityMenuPanelController.Show(menuTitle,menuOptions)
 

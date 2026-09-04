@@ -1,9 +1,7 @@
 extends Node
 class_name HitSuccessIndicator
 
-signal AutomaticHitCheckNotification
-signal AutomaticMissCheckNotification
-signal StatusCheckNotification
+
 
 @export var anchorList:Array[PanelAnchor] = []
 @export var panel:LayoutAnchor
@@ -14,6 +12,9 @@ signal StatusCheckNotification
 #signals
 signal MissedNotification
 signal HitNotification
+signal AutomaticHitCheckNotification
+signal AutomaticMissCheckNotification
+signal StatusCheckNotification
 
 func _ready() -> void:
 	SetPosition("Hide", false)

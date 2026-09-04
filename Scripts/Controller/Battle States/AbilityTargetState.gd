@@ -7,7 +7,7 @@ var tiles = []
 var ar:AbilityRange
 
 func Enter():
-	super()
+	super() #TODO filtered returns null - cannot run get_children, does not recognize ability due to hierachy
 	var filtered:Array[Node] = turn.ability.get_children().filter(func(node): return node is AbilityRange)
 	ar = filtered[0]
 	SelectTiles()
